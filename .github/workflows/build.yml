@@ -1,0 +1,22 @@
+name: Build plugin from zip
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Unzip project
+        run: unzip -q InvizzCustomsItems.zip -d build
+      - name: Build
+        run: mvn -B clean package
+        working-directory: build/InvizzCustomsItems
+      - uses: actions/upload-artifact@v4
+        with:
+          name: InvizzCustomsItems-jar
+          path: build/InvizzCustomsItems/target/*.jar
